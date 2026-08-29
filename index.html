@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator | Body Mass Index</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Calculate your Body Mass Index instantly with our free BMI Calculator. Check your health status, weight category, and fitness range in seconds.">
+    <meta name="keywords" content="bmi calculator, body mass index, bmi chart, health calculator, fitness tool, weight calculator, online bmi checker, calculate bmi, bmi range, healthy weight">
+    <meta name="author" content="Anuroop Pamarthi">
+
+    <!-- FAVICON -->
+    <link rel="shortcut icon" href="./public/favicon/bmi_favicon.ico" type="image/x-icon">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- STYLES -->
+    <link rel="stylesheet" href="./public/styles/style.css">
+
+    <!-- JS -->
+    <script defer src="./js/index.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="brand">
+            <img class="brand__img" src="./public/imgs/header_logo.png" alt="BMI Brand Logo">
+            <div class="brand__title">
+                <p class="brand__title--main">BMI Calculator</p>
+                <p class="brand__title--sub">Body Mass Index</p>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <div class="hero">
+            <h1 class="hero__title">Calculate Your BMI</h1>
+            <div class="hero__info">
+                <p class="hero__text"><span class="hero__highlight">BMI (Body Mass Index)</span> is a simple calculation using height and weight to estimate whether a person is underweight, normal, overweight, or obese. It’s widely used as a quick screening tool to understand general weight categories.</p>
+                <p class="hero__text"><span class="hero__highlight hero__warning">Precaution:</span> BMI does not measure body fat or overall health accurately. Do not rely on it alone—always consider other health factors and consult a medical professional for proper assessment.</p>
+            </div>
+        </div>
+        <div class="bmi-calculator">
+            <section class="section section--calculator">
+                <div class="section__title">
+                    <h2 class="section__title-text">Calculator</h2>
+                </div>
+                <div class="section__body">
+                    <div class="toggle">
+                        <button type="button" class="toggle__btn toggle__btn--standard" id="unit--standard">Standard</button>
+                        <button type="button" class="toggle__btn toggle__btn--metric toggle__btn--active" id="unit--metric">Metric</button>
+                    </div>
+                    <form class="form" id="bmi--form">
+                        <div class="form__group">
+                            <label class="form__label" for="height">
+                                <span class="form__label--main">Height</span>
+                                <span class="form__label--sub">(in cms)</span>
+                            </label>
+                            <input type="number" class="form__input" id="height" min="120" max="250">
+                            <p class="form__error" aria-live="polite"></p>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label" for="weight">
+                                <span class="form__label--main">Weight</span>
+                                <span class="form__label--sub">(in kgs)</span>
+                            </label>
+                            <input type="number" class="form__input" id="weight" min="20" max="250">
+                            <p class="form__error" aria-live="polite"></p>
+                        </div>
+                        <div class="form__action">
+                            <button type="button" class="form__btn" id="btn--generate">Generate</button>
+                            <button type="button" class="form__btn" id="btn--reset">Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            <section class="section section--info-result">
+                <ul class="section__list">
+                    <li class="section__item section__item--head">
+                        <span class="section__text">BMI Category</span>
+                        <span class="section__text">BMI Range</span>
+                    </li>
+                    <li class="section__item section__item--underweight">
+                        <span class="section__text">Underweight</span>
+                        <span class="section__text">Below 18.5</span>
+                    </li>
+                    <li class="section__item section__item--healthy">
+                        <span class="section__text">Healthy</span>
+                        <span class="section__text">18.5 – 24.9</span>
+                    </li>
+                    <li class="section__item section__item--overweight">
+                        <span class="section__text">Overweight</span>
+                        <span class="section__text">25.0 – 29.9</span>
+                    </li>
+                    <li class="section__item section__item--obesity">
+                        <span class="section__text">Obesity</span>
+                        <span class="section__text">30.0 or above</span>
+                    </li>
+                </ul>
+                <div class="section__result">
+                    <div class="bmi-score">
+                        <p class="bmi-score__text">Your BMI is:</p>
+                        <span class="bmi-score__number" id="bmi--score" aria-live="polite">_ _</span>
+                    </div>
+                    <div class="bmi-scale">
+                        <div class="bmi-scale__segment">
+                            <div class="bmi-scale__meter bmi-scale__meter--underweight"></div>
+                            <p class="bmi-scale__range">Underweight</p>
+                        </div>
+                        <div class="bmi-scale__segment">
+                            <div class="bmi-scale__meter bmi-scale__meter--healthy"></div>
+                            <p class="bmi-scale__range">Healthy</p>
+                        </div>
+                        <div class="bmi-scale__segment">
+                            <div class="bmi-scale__meter bmi-scale__meter--overweight"></div>
+                            <p class="bmi-scale__range">Overweight</p>
+                        </div>
+                        <div class="bmi-scale__segment">
+                            <div class="bmi-scale__meter bmi-scale__meter--obesity"></div>
+                            <p class="bmi-scale__range">Obesity</p>
+                        </div>
+                        <div class="bmi-scale__marker" id="bmi--marker"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer class="footer">
+        <p class="footer__content">
+            <span class="footer__content--span">© All Rights Reserved to Sole-owner&nbsp;-&nbsp;</span>
+            <a href="https://www.linkedin.com/in/anuroop-pamarthi-b4a2b1214" class="footer__content--link"
+                target="_blank" rel="noopener noreferrer">Anuroop Pamarthi</a>
+        </p>
+    </footer>
+</body>
+</html>
